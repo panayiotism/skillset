@@ -1,0 +1,28 @@
+{
+  "name": "skillset",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A per-project manifest for the skills, MCP servers and plugins a Claude Code agent may use.",
+  "type": "module",
+  "bin": {
+    "skillset": "bin/skillset"
+  },
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "skillset": "node src/cli/main.ts",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/panayiotism/skillset.git"
+  }
+}

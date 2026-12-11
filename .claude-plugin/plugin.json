@@ -1,0 +1,8 @@
+{
+  "name": "skillset",
+  "version": "0.3.0",
+  "description": "A package.json for your agent: one skillset.json per project lists the skills, MCP servers and plugins Claude may use there. Everything else is switched off; skills come pinned from your own registry.",
+  "author": { "name": "panayiotism" },
+  "license": "MIT",
+  "keywords": ["skills", "mcp", "plugins", "manifest", "lockfile", "allowlist"]
+}

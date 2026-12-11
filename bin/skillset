@@ -1,0 +1,14 @@
+#!/bin/sh
+# Runs the skillset CLI with the Node on PATH. Plugin bin/ folders are on the
+# PATH of Claude's Bash tool, but not of hooks, which call this file directly (case 31).
+set -e
+here=$(cd "$(dirname "$0")" && pwd -P)
+if ! command -v node >/dev/null 2>&1; then
+  echo "skillset: needs Node.js 23.6 or later on PATH" >&2
+  exit 127
+fi
+node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>23||(a===23&&b>=6)?0:1)' || {
+  echo "skillset: needs Node.js 23.6 or later (found $(node -v))" >&2
+  exit 1
+}
+exec node --no-warnings=ExperimentalWarning "$here/../src/cli/main.ts" "$@"

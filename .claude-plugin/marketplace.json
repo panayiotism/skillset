@@ -1,0 +1,11 @@
+{
+  "name": "skillset",
+  "owner": { "name": "panayiotism" },
+  "plugins": [
+    {
+      "name": "skillset",
+      "source": "./",
+      "description": "A per-project manifest for the skills, MCP servers and plugins Claude may use."
+    }
+  ]
+}
